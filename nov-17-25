@@ -1,0 +1,59 @@
+create table product_denorm(
+	`id` INT PRIMARY KEY AUTO_INCREMENT,
+	`product_name` VARCHAR (200),
+	`description` TEXT,
+	`price` DECIMAL (10,2),
+	`category_name` VARCHAR (200),
+	`brand_name` VARCHAR (200),
+	`supplier_name` VARCHAR (200)
+);
+
+insert into product_1nf(`id`,`product_name`,`description`,`price`,`category_name`,`brand_name`,`supplier_name`) VALUES
+	(1, 'Laptop X200', 'High Performance Laptop', '999.99', 'Electronics','TechCorp','Supplier A'),
+	(2, 'Smartphone Y100', 'High-End Phone', '699.99', 'Electronics','PhoneInc','Supplier B'),
+	(3, 'Wireless Headphones 250', 'High Quality Wireless Headphones', '199.99', 'Accessories','HeadSet','Supplier C'),
+	(4, '4KHD Ultra TV', 'High Resolution Smooth TV', '569.99', 'Electronics','ViewPlus','Supplier D'),
+	(5, 'Gaming Console', 'High Performance Quality Gaming Console', '1049.99', 'Gaming','ConsoleCorp','Supplier E');
+
+create table product_1nf(
+	`id` INT PRIMARY KEY AUTO_INCREMENT,
+	`product_name` VARCHAR (200),
+	`description` TEXT,
+	`price` DECIMAL (10,2),
+	`category_name` VARCHAR (200),
+	`brand_name` VARCHAR (200),
+	`supplier_name` VARCHAR (200)
+);
+
+
+create table product_2nf(
+	`id` INT PRIMARY KEY AUTO_INCREMENT,
+	`product_name` VARCHAR (200),
+	`description` TEXT,
+	`price` DECIMAL (10,2),
+	`category_id` INT,
+	`brand_id` INT,
+	`supplier_name` VARCHAR (200),
+	FOREIGN KEY (`category_id`) REFERENCES category(`id`),
+	FOREIGN KEY (`brand_id`) REFERENCES brand(`id`)
+
+);
+
+
+insert into product_1nf(`id`,`product_name`,`description`,`price`,`category_name`,`brand_name`,`supplier_name`) VALUES
+	(1, 'Laptop X200', 'High Performance Laptop', '999.99', 'Electronics','TechCorp','Supplier A'),
+	(2, 'Smartphone Y100', 'High-End Phone', '699.99', 'Electronics','PhoneInc','Supplier B'),
+	(3, 'Wireless Headphones 250', 'High Quality Wireless Headphones', '199.99', 'Accessories','HeadSet','Supplier C'),
+	(4, '4KHD Ultra TV', 'High Resolution Smooth TV', '569.99', 'Electronics','ViewPlus','Supplier D'),
+	(5, 'Gaming Console', 'High Performance Quality Gaming Console', '1049.99', 'Gaming','ConsoleCorp','Supplier E');
+
+insert into product_2nf(`id`,`product_name`,`description`,`price`,`category_name`,`brand_name`,`supplier_name`) VALUES
+	(1, 'Laptop X200', 'High Performance Laptop', '999.99', 'Electronics','TechCorp','Supplier A'),
+	(2, 'Smartphone Y100', 'High-End Phone', '699.99', 'Electronics','PhoneInc','Supplier B'),
+	(3, 'Wireless Headphones 250', 'High Quality Wireless Headphones', '199.99', 'Accessories','HeadSet','Supplier C'),
+	(4, '4KHD Ultra TV', 'High Resolution Smooth TV', '569.99', 'Electronics','ViewPlus','Supplier D'),
+	(5, 'Gaming Console', 'High Performance Quality Gaming Console', '1049.99', 'Gaming','ConsoleCorp','Supplier E');
+
+
+
+
